@@ -132,5 +132,4 @@ bar {
 
 exec pipewire
 exec swaymsg "workspace 1; exec foot;"
-exec swaymsg "workspace 2; exec chromium;"
 
