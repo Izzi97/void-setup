@@ -119,7 +119,7 @@ bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ t
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 set $screenshotdir /home/xmaek/Screenshots
-bindsym Print exec mkdir -p $screenshotdir && env GRIM_DEFAULT_DIR=$screenshotdir grim -g "$(slurp)"
+bindsym $mod+Shift+p exec mkdir -p $screenshotdir && env GRIM_DEFAULT_DIR=$screenshotdir grim -g "$(slurp)"
 
 bar {
     position bottom
@@ -130,6 +130,7 @@ bar {
     }
 }
 
+exec swayidle -w timeout 180 "$lock"
 exec pipewire
 exec swaymsg "workspace 1; exec foot;"
 
